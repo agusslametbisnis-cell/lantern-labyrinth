@@ -6,8 +6,7 @@
 
 **🔑 3 KEYS · 🚪 1 LOCKED GATE · 👁 SENTINELS HUNT YOU**
 
-Entry for the make.fun bounty:
-https://make.fun/bounty/best-maze-game-20261212-1200
+Entry for the make.fun [bounty page](https://make.fun/bounty/best-maze-game-20261212-1200).
 
 A bright maze game for the browser. You are the lantern keeper:
 gather three brass keys scattered through five saturated labyrinths,
