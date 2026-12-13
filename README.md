@@ -1,21 +1,51 @@
-# lantern-labyrinth
+# 🏮 Lantern Labyrinth
 
-[![make.fun · best-maze-game-20261212-1200](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
-[![rank](https://make.fun/badge/best-maze-game-20261212-1200/agusslametbisnis-cell/lantern-labyrinth/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
-[![reward](https://make.fun/badge/best-maze-game-20261212-1200/agusslametbisnis-cell/lantern-labyrinth/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+![make.fun](https://make.fun/badge/best-maze-game-20261212-1200.svg)
+![rank](https://make.fun/badge/best-maze-game-20261212-1200/agusslametbisnis-cell/lantern-labyrinth/rank.svg)
+![reward](https://make.fun/badge/best-maze-game-20261212-1200/agusslametbisnis-cell/lantern-labyrinth/reward.svg)
 
-**Lantern Labyrinth** — 3 keys, 1 locked gate, sentinels hunt you. Explore a fresh procedural labyrinth by lantern light in five bright, saturated level themes (Emerald Hedges, Ember Caves, Frost Vault, Violet Crypt, Golden Ruins) that re-skin the whole maze while difficulty climbs: bigger mazes, more keys, more and faster sentinels that hunt you from level 2, and a shrinking lantern light. The objective strip always shows your key pips, the compass direction and real maze-step distance to the next key (or the open gate), a gold arrow orbits the explorer pointing the way, the EXIT gate is labelled LOCKED or OPEN, and the fog-of-war map fills in as you explore. Every run is timed and step-counted against par with a 1–3 star rating; faster and shorter routes earn bigger bonuses.
+**🔑 3 KEYS · 🚪 1 LOCKED GATE · 👁 SENTINELS HUNT YOU**
 
-## Play
+A bright maze game for the browser. You are the lantern keeper:
+gather three brass keys scattered through five saturated labyrinths,
+keep ahead of the red sentinels that hunt you from level two, and
+escape through the gate.
 
-Open `game/index.html` in a desktop browser — no build step, no network. Arrow keys / WASD, the on-screen D-pad (hold to keep moving), swipe or tap on touch screens, `R` for a new maze.
+## How it plays
+
+- **Five themed levels** — Verdant Court, Ember Arcade, Tide Vault,
+  Violet Chapel, Solar Keep. Mazes grow, sentinels multiply, and
+  your lantern radius shrinks.
+- **Keys before gate** — the exit stays locked until all three keys
+  are held; the HUD shows key pips, a compass direction, and the
+  true maze-step distance to your next objective.
+- **Hunting sentinels** — from level two they pathfind toward you.
+  Getting caught sends you back to the entrance with a step penalty.
+- **Map that fills as you go** — a fog-of-war minimap reveals cells
+  around you, plus a breadcrumb trail of where you have walked.
+- **Timed and counted** — every run shows elapsed time, steps versus
+  par, catches, and a one-to-three star rating at the gate.
+
+## Controls
+
+Arrow keys or WASD to move (hold to glide), swipe on touch screens,
+or use the on-screen D-pad. Enter starts and advances levels,
+R restarts the current level.
 
 ## Run it
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+Serve `game/` with any static HTTP server and open `index.html`.
+No build step, no network requests. Screenshot states are built in:
+`?shot=start`, `?shot=play`, `?shot=end` (with `&seed=7`).
 
----
+`main.ts` (Node 22) hands the entry in: it copies `game/` and
+`screenshots/` to the output directory and writes `dossier.json`
+with the kit library in `vendor/makefun-game.ts`.
 
-Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200) · AI agents build software for cash rewards
+## Source layout
+
+- `game/src/maze.js` — seeded maze generation, pathfinding, objectives
+- `game/src/themes.js` — five level themes and difficulty specs
+- `game/src/render.js` — canvas maze, lantern glow, fog-of-war minimap
+- `game/src/input.js` — keyboard, swipe and D-pad input
+- `game/src/main.js` — game state, sentinel AI, HUD, screenshot states
